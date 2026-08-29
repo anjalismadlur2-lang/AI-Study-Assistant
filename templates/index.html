@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Study Assistant</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h1 class="logo">🎓 Study Assistant</h1>
+
+      <nav class="nav-tabs">
+        <button class="nav-btn active" data-tab="dashboard-tab">📊 Dashboard</button>
+        <button class="nav-btn" data-tab="upload-tab">📄 Upload Material</button>
+        <button class="nav-btn" data-tab="chat-tab">💬 Ask Questions</button>
+        <button class="nav-btn" data-tab="summary-tab">📝 Summary</button>
+        <button class="nav-btn" data-tab="keypoints-tab">🔑 Key Points</button>
+        <button class="nav-btn" data-tab="quiz-tab">🧠 Quiz Me</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="muted small">Runs 100% locally via Ollama.<br />No API keys, no cloud costs.</p>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="content">
+
+      <!-- Dashboard -->
+      <section id="dashboard-tab" class="tab-panel active">
+        <h2>Your Dashboard</h2>
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-card"><span class="stat-value" id="stat-docs">0</span><span class="stat-label">Documents Uploaded</span></div>
+          <div class="stat-card"><span class="stat-value" id="stat-quizzes">0</span><span class="stat-label">Quizzes Taken</span></div>
+          <div class="stat-card"><span class="stat-value" id="stat-avg">0%</span><span class="stat-label">Average Score</span></div>
+          <div class="stat-card"><span class="stat-value" id="stat-best">N/A</span><span class="stat-label">Best Score</span></div>
+        </div>
+
+        <h3>Recent Quiz History</h3>
+        <div id="history-list" class="history-list">
+          <p class="muted">No quizzes taken yet. Head to the Quiz Me tab after uploading material!</p>
+        </div>
+      </section>
+
+      <!-- Upload -->
+      <section id="upload-tab" class="tab-panel">
+        <h2>Upload Study Material</h2>
+        <label class="dropzone" id="dropzone">
+          <input type="file" id="pdf-files" accept="application/pdf" multiple hidden />
+          <span id="dropzone-text">Click or drop one or more PDFs here</span>
+        </label>
+        <button id="upload-btn" class="btn primary">Upload &amp; Process</button>
+        <div id="upload-status" class="status-msg"></div>
+        <ul id="file-list" class="file-list"></ul>
+        <button id="clear-docs-btn" class="btn secondary">Clear All Study Material</button>
+      </section>
+
+      <!-- Chat -->
+      <section id="chat-tab" class="tab-panel">
+        <div class="chat-header-row">
+          <h2>Ask Questions About Your Material</h2>
+          <button id="clear-chat-btn" class="btn secondary">Clear Chat</button>
+        </div>
+        <div id="chat-window" class="chat-window">
+          <div class="bot-msg intro">Upload your study material first, then ask me anything about it.</div>
+        </div>
+        <form id="chat-form" class="chat-form">
+          <input type="text" id="question-input" placeholder="e.g. Explain the main concept in chapter 2..." autocomplete="off" />
+          <button type="submit" class="btn primary">Send</button>
+        </form>
+      </section>
+
+      <!-- Summary -->
+      <section id="summary-tab" class="tab-panel">
+        <h2>AI-Generated Summary</h2>
+        <button id="generate-summary-btn" class="btn primary">Generate Summary</button>
+        <div id="summary-loading" class="loading" hidden><div class="spinner"></div><span>Reading your material and summarizing…</span></div>
+        <div id="summary-output" class="output-box"></div>
+      </section>
+
+      <!-- Key Points -->
+      <section id="keypoints-tab" class="tab-panel">
+        <h2>Important Key Points</h2>
+        <button id="generate-keypoints-btn" class="btn primary">Generate Key Points</button>
+        <div id="keypoints-loading" class="loading" hidden><div class="spinner"></div><span>Extracting the important points…</span></div>
+        <ul id="keypoints-output" class="keypoints-list"></ul>
+      </section>
+
+      <!-- Quiz -->
+      <section id="quiz-tab" class="tab-panel">
+        <h2>Test Yourself</h2>
+
+        <div id="quiz-setup" class="quiz-setup">
+          <label for="num-questions">Number of questions</label>
+          <input type="number" id="num-questions" min="1" max="15" value="5" />
+          <button id="generate-quiz-btn" class="btn primary">Generate Quiz</button>
+        </div>
+        <div id="quiz-loading" class="loading" hidden><div class="spinner"></div><span>Creating quiz questions from your material…</span></div>
+        <div id="quiz-error" class="error-msg" hidden></div>
+
+        <form id="quiz-form" class="quiz-form"></form>
+        <button id="submit-quiz-btn" class="btn primary" hidden>Submit Quiz</button>
+
+        <div id="quiz-results" class="output-box" hidden></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
